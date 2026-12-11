@@ -16,7 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          # This repo uses SHA-256 object ids. checkout's default fetch-by-commit
+          # looks up that id as a ref and fails. Fetch the branch or PR head by name.
+          ref: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.number) || github.ref }}
       - name: Check scripts
         run: |
           node --check js/archive.js
@@ -37,7 +41,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Collect site
