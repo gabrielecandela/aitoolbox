@@ -24,6 +24,10 @@
     "local-ai-self-hosting": {
       "en": "Local AI & Self-Hosting",
       "it": "AI Locale e Self-Hosting"
+    },
+    "science-learning": {
+      "en": "Science & Learning",
+      "it": "Scienza e Apprendimento"
     }
   },
   "tools": [
@@ -263,6 +267,26 @@
       "description": {
         "en": "AI 3D model generator with clean topology, true-to-scale dimensions, separate named parts and PBR materials, GLB export, a free CC0 model library, REST API, and an MCP server for AI agents.",
         "it": "Generatore AI di modelli 3D pronti per la produzione con topologia pulita, scala reale, parti e materiali PBR separati, export GLB, libreria gratuita CC0, API REST e server MCP per agenti AI."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "zperiod",
+      "name": "Zperiod",
+      "maker": "Philip Zhao",
+      "url": "https://zperiod.app/",
+      "category": "science-learning",
+      "tags": [
+        "chemistry",
+        "periodic table",
+        "3D",
+        "education",
+        "science",
+        "free"
+      ],
+      "description": {
+        "en": "Free interactive periodic table of all 118 elements with 3D atom models, SPDF orbitals, molecular geometry, equation balancer, molar mass calculator, virtual lab, and printable worksheets.",
+        "it": "Tavola periodica interattiva gratuita con tutti i 118 elementi, modelli atomici 3D, orbitali SPDF, geometria molecolare, bilanciatore di equazioni, calcolo massa molare, laboratorio virtuale e schede stampabili."
       },
       "added": "2026-12-11"
     }

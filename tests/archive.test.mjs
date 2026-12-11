@@ -37,6 +37,7 @@ test("verified v1 entries stay exact", () => {
       "freesewing",
       "project-nomad",
       "mint",
+      "zperiod",
     ],
   );
 
@@ -215,6 +216,21 @@ test("verified v1 entries stay exact", () => {
     "Generatore AI di modelli 3D pronti per la produzione con topologia pulita, scala reale, parti e materiali PBR separati, export GLB, libreria gratuita CC0, API REST e server MCP per agenti AI.",
   );
 
+  const zperiod = data.tools[12];
+  assert.equal(zperiod.name, "Zperiod");
+  assert.equal(zperiod.maker, "Philip Zhao");
+  assert.equal(zperiod.url, "https://zperiod.app/");
+  assert.equal(zperiod.category, "science-learning");
+  assert.deepEqual(zperiod.tags, ["chemistry", "periodic table", "3D", "education", "science", "free"]);
+  assert.equal(
+    zperiod.description.en,
+    "Free interactive periodic table of all 118 elements with 3D atom models, SPDF orbitals, molecular geometry, equation balancer, molar mass calculator, virtual lab, and printable worksheets.",
+  );
+  assert.equal(
+    zperiod.description.it,
+    "Tavola periodica interattiva gratuita con tutti i 118 elementi, modelli atomici 3D, orbitali SPDF, geometria molecolare, bilanciatore di equazioni, calcolo massa molare, laboratorio virtuale e schede stampabili.",
+  );
+
   for (const tool of data.tools) {
     assert.equal(tool.added, "2026-12-11");
     assert.ok(tool.description.en);
@@ -232,16 +248,18 @@ test("verified v1 entries stay exact", () => {
   assert.equal(data.categories["design-making"].it, "Design e Fai-da-te");
   assert.equal(data.categories["local-ai-self-hosting"].en, "Local AI & Self-Hosting");
   assert.equal(data.categories["local-ai-self-hosting"].it, "AI Locale e Self-Hosting");
+  assert.equal(data.categories["science-learning"].en, "Science & Learning");
+  assert.equal(data.categories["science-learning"].it, "Scienza e Apprendimento");
 });
 
 test("categories come from tools, with optional labels", () => {
   const categories = deriveCategories(data);
   assert.deepEqual(
     categories.map((category) => category.slug),
-    ["spatial-ai", "data-viz-maps", "ai-video-creators", "sailing", "design-making", "local-ai-self-hosting"],
+    ["spatial-ai", "data-viz-maps", "ai-video-creators", "sailing", "design-making", "local-ai-self-hosting", "science-learning"],
   );
-  assert.equal(categories.at(-1).label.en, "Local AI & Self-Hosting");
-  assert.equal(categories.at(-1).label.it, "AI Locale e Self-Hosting");
+  assert.equal(categories.at(-1).label.en, "Science & Learning");
+  assert.equal(categories.at(-1).label.it, "Scienza e Apprendimento");
 
   const derived = deriveCategories({
     categories: { unused: { en: "Unused", it: "Inutile" }, "new-slug": {} },
@@ -372,10 +390,24 @@ test("filters combine category, tag, and bilingual search", () => {
     ["project-nomad"],
   );
 
-  assert.equal(counts.total, 12);
+  assert.deepEqual(
+    filterTools(tools, { category: "science-learning", categories }).map((tool) => tool.id),
+    ["zperiod"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { query: "molare", categories }).map((tool) => tool.id),
+    ["zperiod"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { tag: "periodic table", categories }).map((tool) => tool.id),
+    ["zperiod"],
+  );
+
+  assert.equal(counts.total, 13);
   assert.equal(counts.counts.get("sailing"), 3);
   assert.equal(counts.counts.get("design-making"), 1);
   assert.equal(counts.counts.get("local-ai-self-hosting"), 1);
+  assert.equal(counts.counts.get("science-learning"), 1);
   assert.equal(counts.counts.get("spatial-ai"), 4);
   assert.equal(counts.counts.get("data-viz-maps"), 2);
 });
