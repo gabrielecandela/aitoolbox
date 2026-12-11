@@ -24,7 +24,7 @@ test("verified v1 entries stay exact", () => {
   assert.equal(data.schemaVersion, 1);
   assert.deepEqual(
     data.tools.map((tool) => tool.id),
-    ["vega", "usaciv", "stijn-feijen", "sailscan", "live-sail-die-events"],
+    ["vega", "usaciv", "stijn-feijen", "sailscan", "live-sail-die-events", "lichtfeld-studio"],
   );
 
   const vega = data.tools[0];
@@ -75,6 +75,29 @@ test("verified v1 entries stay exact", () => {
   assert.equal(calendar.url, "https://www.livesaildie.com/events");
   assert.equal(calendar.category, "sailing");
   assert.equal(calendar.description.it.includes("38\u00aa America's Cup"), true);
+
+  const lichtfeld = data.tools[5];
+  assert.equal(lichtfeld.name, "LichtFeld Studio");
+  assert.equal(lichtfeld.maker, "Open-Source \u00b7 GPLv3");
+  assert.equal(lichtfeld.url, "https://lichtfeld.io/");
+  assert.equal(lichtfeld.category, "spatial-ai");
+  assert.deepEqual(lichtfeld.tags, [
+    "3D Gaussian Splatting",
+    "open source",
+    "3D reconstruction",
+    "splat editing",
+    "Python",
+    "MCP",
+    "CUDA",
+  ]);
+  assert.equal(
+    lichtfeld.description.en,
+    "Open-source (GPLv3) end-to-end 3D Gaussian Splatting desktop app for Windows and Linux. Train, inspect, edit (brush/lasso/floater cleanup), and render photorealistic 3D scenes locally on an NVIDIA GPU, with Python plugins, MCP automation, and broad export formats (PLY, SOG, SPZ, GLB, USD, standalone HTML viewer).",
+  );
+  assert.equal(
+    lichtfeld.description.it,
+    "Applicazione desktop open source (GPLv3) per Windows e Linux dedicata al 3D Gaussian Splatting end-to-end. Consente di addestrare, ispezionare, modificare (pennello, lazo, pulizia floater) e renderizzare scene 3D fotorealistiche in locale su GPU NVIDIA, con plugin Python, automazione MCP ed export in PLY, SOG, SPZ, GLB, USD e viewer HTML.",
+  );
 
   for (const tool of data.tools) {
     assert.equal(tool.added, "2026-12-11");
@@ -152,11 +175,23 @@ test("filters combine category, tag, and bilingual search", () => {
     ["vega"],
   );
   assert.equal(filterTools(tools, { category: "spatial-ai", tag: "sailing", categories }).length, 0);
+  assert.deepEqual(
+    filterTools(tools, { category: "spatial-ai", categories }).map((tool) => tool.id),
+    ["vega", "lichtfeld-studio"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { query: "pennello", categories }).map((tool) => tool.id),
+    ["lichtfeld-studio"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { tag: "CUDA", categories }).map((tool) => tool.id),
+    ["lichtfeld-studio"],
+  );
 
   const counts = countByCategory(tools, { query: "", tag: "" }, categories);
-  assert.equal(counts.total, 5);
+  assert.equal(counts.total, 6);
   assert.equal(counts.counts.get("sailing"), 2);
-  assert.equal(counts.counts.get("spatial-ai"), 1);
+  assert.equal(counts.counts.get("spatial-ai"), 2);
 });
 
 test("share URLs round-trip and keep the GitHub Pages subpath", () => {

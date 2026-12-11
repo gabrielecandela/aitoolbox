@@ -119,6 +119,27 @@
         "it": "Calendario internazionale della vela con countdown, programmi di regata e copertura live dei principali circuiti, tra cui SailGP, The Ocean Race e la 38ª America's Cup."
       },
       "added": "2026-12-11"
+    },
+    {
+      "id": "lichtfeld-studio",
+      "name": "LichtFeld Studio",
+      "maker": "Open-Source · GPLv3",
+      "url": "https://lichtfeld.io/",
+      "category": "spatial-ai",
+      "tags": [
+        "3D Gaussian Splatting",
+        "open source",
+        "3D reconstruction",
+        "splat editing",
+        "Python",
+        "MCP",
+        "CUDA"
+      ],
+      "description": {
+        "en": "Open-source (GPLv3) end-to-end 3D Gaussian Splatting desktop app for Windows and Linux. Train, inspect, edit (brush/lasso/floater cleanup), and render photorealistic 3D scenes locally on an NVIDIA GPU, with Python plugins, MCP automation, and broad export formats (PLY, SOG, SPZ, GLB, USD, standalone HTML viewer).",
+        "it": "Applicazione desktop open source (GPLv3) per Windows e Linux dedicata al 3D Gaussian Splatting end-to-end. Consente di addestrare, ispezionare, modificare (pennello, lazo, pulizia floater) e renderizzare scene 3D fotorealistiche in locale su GPU NVIDIA, con plugin Python, automazione MCP ed export in PLY, SOG, SPZ, GLB, USD e viewer HTML."
+      },
+      "added": "2026-12-11"
     }
   ]
 }
