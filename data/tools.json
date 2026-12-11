@@ -16,6 +16,14 @@
     "sailing": {
       "en": "Sea & Sailing",
       "it": "Mare e Vela"
+    },
+    "design-making": {
+      "en": "Design & Making",
+      "it": "Design e Fai-da-te"
+    },
+    "local-ai-self-hosting": {
+      "en": "Local AI & Self-Hosting",
+      "it": "AI Locale e Self-Hosting"
     }
   },
   "tools": [
@@ -196,6 +204,45 @@
       "description": {
         "en": "Instant live beach and ocean swimming conditions worldwide, with a 0–100 swim score alongside water temperature, air temperature, wind speed, and wave height.",
         "it": "Condizioni mare e balneazione in tempo reale per spiagge di tutto il mondo, con punteggio 0–100 insieme a temperatura dell'acqua e dell'aria, vento e altezza delle onde."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "freesewing",
+      "name": "FreeSewing",
+      "maker": "Joost De Cock · Open Source",
+      "url": "https://freesewing.eu/",
+      "category": "design-making",
+      "tags": [
+        "open source",
+        "sewing",
+        "patterns",
+        "parametric",
+        "DIY"
+      ],
+      "description": {
+        "en": "Open-source parametric sewing pattern generator that creates made-to-measure garment patterns from your exact measurements—free, ad-free, and community-driven.",
+        "it": "Software open source per generare cartamodelli sartoriali parametrici su misura a partire dalle proprie misure, gratuito, senza pubblicità e guidato dalla community."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "project-nomad",
+      "name": "Project NOMAD",
+      "maker": "Crosstalk Solutions · Open Source",
+      "url": "https://www.projectnomad.us/",
+      "category": "local-ai-self-hosting",
+      "tags": [
+        "open source",
+        "offline",
+        "local AI",
+        "self-hosted",
+        "maps",
+        "knowledge"
+      ],
+      "description": {
+        "en": "Free, open-source offline knowledge and local AI server bundling Kiwix (Wikipedia & guides), Ollama (private LLMs), OpenStreetMap offline maps, and Kolibri education on your own hardware.",
+        "it": "Server open source e gratuito per conoscenza offline e AI locale: integra Kiwix (Wikipedia e guide), Ollama (LLM privati), mappe offline OpenStreetMap e corsi Kolibri sul proprio hardware."
       },
       "added": "2026-12-11"
     }

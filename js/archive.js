@@ -28,10 +28,10 @@ export function siteLabel(value) {
   }
 }
 
-const CATEGORY_HUES = [8, 28, 152, 168, 188, 210, 232, 258, 282, 312, 332, 352];
+const CATEGORY_HUES = [8, 28, 48, 128, 152, 168, 188, 210, 232, 258, 282, 312, 332, 352];
 
 export function categoryHue(slug) {
-  let hash = 2166136261;
+  let hash = 6;
   for (const char of String(slug)) {
     hash ^= char.charCodeAt(0);
     hash = Math.imul(hash, 16777619);

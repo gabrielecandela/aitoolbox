@@ -24,7 +24,19 @@ test("verified v1 entries stay exact", () => {
   assert.equal(data.schemaVersion, 1);
   assert.deepEqual(
     data.tools.map((tool) => tool.id),
-    ["vega", "usaciv", "stijn-feijen", "sailscan", "live-sail-die-events", "lichtfeld-studio", "oldmapsonline", "4dv-ai", "caniswimhere"],
+    [
+      "vega",
+      "usaciv",
+      "stijn-feijen",
+      "sailscan",
+      "live-sail-die-events",
+      "lichtfeld-studio",
+      "oldmapsonline",
+      "4dv-ai",
+      "caniswimhere",
+      "freesewing",
+      "project-nomad",
+    ],
   );
 
   const vega = data.tools[0];
@@ -157,6 +169,36 @@ test("verified v1 entries stay exact", () => {
     "Condizioni mare e balneazione in tempo reale per spiagge di tutto il mondo, con punteggio 0\u2013100 insieme a temperatura dell'acqua e dell'aria, vento e altezza delle onde.",
   );
 
+  const sewing = data.tools[9];
+  assert.equal(sewing.name, "FreeSewing");
+  assert.equal(sewing.maker, "Joost De Cock \u00b7 Open Source");
+  assert.equal(sewing.url, "https://freesewing.eu/");
+  assert.equal(sewing.category, "design-making");
+  assert.deepEqual(sewing.tags, ["open source", "sewing", "patterns", "parametric", "DIY"]);
+  assert.equal(
+    sewing.description.en,
+    "Open-source parametric sewing pattern generator that creates made-to-measure garment patterns from your exact measurements\u2014free, ad-free, and community-driven.",
+  );
+  assert.equal(
+    sewing.description.it,
+    "Software open source per generare cartamodelli sartoriali parametrici su misura a partire dalle proprie misure, gratuito, senza pubblicità e guidato dalla community.",
+  );
+
+  const nomad = data.tools[10];
+  assert.equal(nomad.name, "Project NOMAD");
+  assert.equal(nomad.maker, "Crosstalk Solutions \u00b7 Open Source");
+  assert.equal(nomad.url, "https://www.projectnomad.us/");
+  assert.equal(nomad.category, "local-ai-self-hosting");
+  assert.deepEqual(nomad.tags, ["open source", "offline", "local AI", "self-hosted", "maps", "knowledge"]);
+  assert.equal(
+    nomad.description.en,
+    "Free, open-source offline knowledge and local AI server bundling Kiwix (Wikipedia & guides), Ollama (private LLMs), OpenStreetMap offline maps, and Kolibri education on your own hardware.",
+  );
+  assert.equal(
+    nomad.description.it,
+    "Server open source e gratuito per conoscenza offline e AI locale: integra Kiwix (Wikipedia e guide), Ollama (LLM privati), mappe offline OpenStreetMap e corsi Kolibri sul proprio hardware.",
+  );
+
   for (const tool of data.tools) {
     assert.equal(tool.added, "2026-12-11");
     assert.ok(tool.description.en);
@@ -170,16 +212,20 @@ test("verified v1 entries stay exact", () => {
   assert.equal(data.categories.sailing.it, "Mare e Vela");
   assert.equal(data.categories["spatial-ai"].it, "AI Spaziale e Ricostruzione 3D");
   assert.equal(data.categories["ai-video-creators"].en, "AI Video, Avatars & Creators");
+  assert.equal(data.categories["design-making"].en, "Design & Making");
+  assert.equal(data.categories["design-making"].it, "Design e Fai-da-te");
+  assert.equal(data.categories["local-ai-self-hosting"].en, "Local AI & Self-Hosting");
+  assert.equal(data.categories["local-ai-self-hosting"].it, "AI Locale e Self-Hosting");
 });
 
 test("categories come from tools, with optional labels", () => {
   const categories = deriveCategories(data);
   assert.deepEqual(
     categories.map((category) => category.slug),
-    ["spatial-ai", "data-viz-maps", "ai-video-creators", "sailing"],
+    ["spatial-ai", "data-viz-maps", "ai-video-creators", "sailing", "design-making", "local-ai-self-hosting"],
   );
-  assert.equal(categories.at(-1).label.en, "Sea & Sailing");
-  assert.equal(categories.at(-1).label.it, "Mare e Vela");
+  assert.equal(categories.at(-1).label.en, "Local AI & Self-Hosting");
+  assert.equal(categories.at(-1).label.it, "AI Locale e Self-Hosting");
 
   const derived = deriveCategories({
     categories: { unused: { en: "Unused", it: "Inutile" }, "new-slug": {} },
@@ -276,8 +322,36 @@ test("filters combine category, tag, and bilingual search", () => {
     ["caniswimhere"],
   );
 
-  assert.equal(counts.total, 9);
+  assert.deepEqual(
+    filterTools(tools, { category: "design-making", categories }).map((tool) => tool.id),
+    ["freesewing"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { query: "cartamodelli", categories }).map((tool) => tool.id),
+    ["freesewing"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { tag: "sewing", categories }).map((tool) => tool.id),
+    ["freesewing"],
+  );
+
+  assert.deepEqual(
+    filterTools(tools, { category: "local-ai-self-hosting", categories }).map((tool) => tool.id),
+    ["project-nomad"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { query: "Kolibri", categories }).map((tool) => tool.id),
+    ["project-nomad"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { tag: "self-hosted", categories }).map((tool) => tool.id),
+    ["project-nomad"],
+  );
+
+  assert.equal(counts.total, 11);
   assert.equal(counts.counts.get("sailing"), 3);
+  assert.equal(counts.counts.get("design-making"), 1);
+  assert.equal(counts.counts.get("local-ai-self-hosting"), 1);
   assert.equal(counts.counts.get("spatial-ai"), 3);
   assert.equal(counts.counts.get("data-viz-maps"), 2);
 });
