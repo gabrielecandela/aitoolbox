@@ -38,6 +38,8 @@ test("verified v1 entries stay exact", () => {
       "project-nomad",
       "mint",
       "zperiod",
+      "geopogo",
+      "mirai",
     ],
   );
 
@@ -231,6 +233,36 @@ test("verified v1 entries stay exact", () => {
     "Tavola periodica interattiva gratuita con tutti i 118 elementi, modelli atomici 3D, orbitali SPDF, geometria molecolare, bilanciatore di equazioni, calcolo massa molare, laboratorio virtuale e schede stampabili.",
   );
 
+  const geopogo = data.tools[13];
+  assert.equal(geopogo.name, "Geopogo");
+  assert.equal(geopogo.maker, "Geopogo");
+  assert.equal(geopogo.url, "https://geopogo.ai/");
+  assert.equal(geopogo.category, "aec-bim");
+  assert.deepEqual(geopogo.tags, ["Revit", "BIM", "AEC", "AI", "Claude", "ChatGPT", "CAD"]);
+  assert.equal(
+    geopogo.description.en,
+    "AI plugin connecting Claude and ChatGPT directly to Autodesk Revit (2024\u20132027) to create and edit native BIM models, tag elements, and annotate drawings using plain-language instructions.",
+  );
+  assert.equal(
+    geopogo.description.it,
+    "Plugin AI che collega Claude e ChatGPT direttamente ad Autodesk Revit (2024\u20132027) per creare e modificare modelli BIM nativi, etichettare elementi e annotare tavole con istruzioni in linguaggio naturale.",
+  );
+
+  const mirai = data.tools[14];
+  assert.equal(mirai.name, "Mirai");
+  assert.equal(mirai.maker, "Mirai Tech");
+  assert.equal(mirai.url, "https://miraitech.ai/");
+  assert.equal(mirai.category, "sailing");
+  assert.deepEqual(mirai.tags, ["maritime", "Physical AI", "autonomous vessels", "robotics", "ocean"]);
+  assert.equal(
+    mirai.description.en,
+    "Maritime Physical AI company building software-defined autonomous surface vehicles and AI-driven maritime intelligence platforms with dock-to-dock autonomy for continuous offshore operations.",
+  );
+  assert.equal(
+    mirai.description.it,
+    "Azienda di Physical AI marittima che sviluppa imbarcazioni autonome software-defined e piattaforme di intelligence navale con autonomia dock-to-dock per operazioni offshore continue.",
+  );
+
   for (const tool of data.tools) {
     assert.equal(tool.added, "2026-12-11");
     assert.ok(tool.description.en);
@@ -250,16 +282,18 @@ test("verified v1 entries stay exact", () => {
   assert.equal(data.categories["local-ai-self-hosting"].it, "AI Locale e Self-Hosting");
   assert.equal(data.categories["science-learning"].en, "Science & Learning");
   assert.equal(data.categories["science-learning"].it, "Scienza e Apprendimento");
+  assert.equal(data.categories["aec-bim"].en, "Architecture, Engineering & BIM");
+  assert.equal(data.categories["aec-bim"].it, "Architettura, Ingegneria e BIM");
 });
 
 test("categories come from tools, with optional labels", () => {
   const categories = deriveCategories(data);
   assert.deepEqual(
     categories.map((category) => category.slug),
-    ["spatial-ai", "data-viz-maps", "ai-video-creators", "sailing", "design-making", "local-ai-self-hosting", "science-learning"],
+    ["spatial-ai", "data-viz-maps", "ai-video-creators", "sailing", "design-making", "local-ai-self-hosting", "science-learning", "aec-bim"],
   );
-  assert.equal(categories.at(-1).label.en, "Science & Learning");
-  assert.equal(categories.at(-1).label.it, "Scienza e Apprendimento");
+  assert.equal(categories.at(-1).label.en, "Architecture, Engineering & BIM");
+  assert.equal(categories.at(-1).label.it, "Architettura, Ingegneria e BIM");
 
   const derived = deriveCategories({
     categories: { unused: { en: "Unused", it: "Inutile" }, "new-slug": {} },
@@ -279,7 +313,7 @@ test("filters combine category, tag, and bilingual search", () => {
   const sailing = filterTools(tools, { category: "sailing", categories });
   assert.deepEqual(
     sailing.map((tool) => tool.name),
-    ["SailScan", "Live Sail Die Events", "CanISwimHere.com"],
+    ["SailScan", "Live Sail Die Events", "CanISwimHere.com", "Mirai"],
   );
 
   const ios = filterTools(tools, { category: "sailing", tag: "iOS", categories });
@@ -403,11 +437,34 @@ test("filters combine category, tag, and bilingual search", () => {
     ["zperiod"],
   );
 
-  assert.equal(counts.total, 13);
-  assert.equal(counts.counts.get("sailing"), 3);
+  assert.deepEqual(
+    filterTools(tools, { category: "aec-bim", categories }).map((tool) => tool.id),
+    ["geopogo"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { query: "etichettare", categories }).map((tool) => tool.id),
+    ["geopogo"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { tag: "Revit", categories }).map((tool) => tool.id),
+    ["geopogo"],
+  );
+
+  assert.deepEqual(
+    filterTools(tools, { query: "imbarcazioni", categories }).map((tool) => tool.id),
+    ["mirai"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { tag: "autonomous vessels", categories }).map((tool) => tool.id),
+    ["mirai"],
+  );
+
+  assert.equal(counts.total, 15);
+  assert.equal(counts.counts.get("sailing"), 4);
   assert.equal(counts.counts.get("design-making"), 1);
   assert.equal(counts.counts.get("local-ai-self-hosting"), 1);
   assert.equal(counts.counts.get("science-learning"), 1);
+  assert.equal(counts.counts.get("aec-bim"), 1);
   assert.equal(counts.counts.get("spatial-ai"), 4);
   assert.equal(counts.counts.get("data-viz-maps"), 2);
 });

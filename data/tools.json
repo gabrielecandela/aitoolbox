@@ -28,6 +28,10 @@
     "science-learning": {
       "en": "Science & Learning",
       "it": "Scienza e Apprendimento"
+    },
+    "aec-bim": {
+      "en": "Architecture, Engineering & BIM",
+      "it": "Architettura, Ingegneria e BIM"
     }
   },
   "tools": [
@@ -287,6 +291,46 @@
       "description": {
         "en": "Free interactive periodic table of all 118 elements with 3D atom models, SPDF orbitals, molecular geometry, equation balancer, molar mass calculator, virtual lab, and printable worksheets.",
         "it": "Tavola periodica interattiva gratuita con tutti i 118 elementi, modelli atomici 3D, orbitali SPDF, geometria molecolare, bilanciatore di equazioni, calcolo massa molare, laboratorio virtuale e schede stampabili."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "geopogo",
+      "name": "Geopogo",
+      "maker": "Geopogo",
+      "url": "https://geopogo.ai/",
+      "category": "aec-bim",
+      "tags": [
+        "Revit",
+        "BIM",
+        "AEC",
+        "AI",
+        "Claude",
+        "ChatGPT",
+        "CAD"
+      ],
+      "description": {
+        "en": "AI plugin connecting Claude and ChatGPT directly to Autodesk Revit (2024–2027) to create and edit native BIM models, tag elements, and annotate drawings using plain-language instructions.",
+        "it": "Plugin AI che collega Claude e ChatGPT direttamente ad Autodesk Revit (2024–2027) per creare e modificare modelli BIM nativi, etichettare elementi e annotare tavole con istruzioni in linguaggio naturale."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "mirai",
+      "name": "Mirai",
+      "maker": "Mirai Tech",
+      "url": "https://miraitech.ai/",
+      "category": "sailing",
+      "tags": [
+        "maritime",
+        "Physical AI",
+        "autonomous vessels",
+        "robotics",
+        "ocean"
+      ],
+      "description": {
+        "en": "Maritime Physical AI company building software-defined autonomous surface vehicles and AI-driven maritime intelligence platforms with dock-to-dock autonomy for continuous offshore operations.",
+        "it": "Azienda di Physical AI marittima che sviluppa imbarcazioni autonome software-defined e piattaforme di intelligence navale con autonomia dock-to-dock per operazioni offshore continue."
       },
       "added": "2026-12-11"
     }
