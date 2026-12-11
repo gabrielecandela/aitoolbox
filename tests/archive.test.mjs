@@ -41,6 +41,7 @@ test("verified v1 entries stay exact", () => {
       "geopogo",
       "mirai",
       "mapped-earth",
+      "city-of-sound",
     ],
   );
 
@@ -279,6 +280,21 @@ test("verified v1 entries stay exact", () => {
     "Visualizzazioni interattive di dati planetari e globo 3D in tempo reale: venti e correnti GFS/ECMWF, macchina del tempo climatica ERA5, fari costieri, bacini fluviali, migrazioni e proiezioni cartografiche.",
   );
 
+  const cityOfSound = data.tools[16];
+  assert.equal(cityOfSound.name, "City of Sound");
+  assert.equal(cityOfSound.maker, "The Neighborhoods");
+  assert.equal(cityOfSound.url, "https://cityofsound.nyc/");
+  assert.equal(cityOfSound.category, "data-viz-maps");
+  assert.deepEqual(cityOfSound.tags, ["maps", "sound", "audio", "binaural", "NYC", "field recordings"]);
+  assert.equal(
+    cityOfSound.description.en,
+    "Interactive binaural sound map of New York City neighborhoods\u2014click any neighborhood to listen to real field recordings captured with binaural microphones (CC BY-NC 4.0).",
+  );
+  assert.equal(
+    cityOfSound.description.it,
+    "Mappa sonora interattiva dei quartieri di New York City con registrazioni binaurali sul campo: clicca un quartiere per ascoltarne i suoni reali in cuffia (CC BY-NC 4.0).",
+  );
+
   for (const tool of data.tools) {
     assert.equal(tool.added, "2026-12-11");
     assert.ok(tool.description.en);
@@ -393,7 +409,7 @@ test("filters combine category, tag, and bilingual search", () => {
   );
   assert.deepEqual(
     filterTools(tools, { category: "data-viz-maps", categories }).map((tool) => tool.id),
-    ["usaciv", "oldmapsonline", "mapped-earth"],
+    ["usaciv", "oldmapsonline", "mapped-earth", "city-of-sound"],
   );
   assert.deepEqual(
     filterTools(tools, { query: "sovrapporre", categories }).map((tool) => tool.id),
@@ -484,14 +500,23 @@ test("filters combine category, tag, and bilingual search", () => {
     ["mapped-earth"],
   );
 
-  assert.equal(counts.total, 16);
+  assert.deepEqual(
+    filterTools(tools, { query: "binaurali", categories }).map((tool) => tool.id),
+    ["city-of-sound"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { tag: "field recordings", categories }).map((tool) => tool.id),
+    ["city-of-sound"],
+  );
+
+  assert.equal(counts.total, 17);
   assert.equal(counts.counts.get("sailing"), 4);
   assert.equal(counts.counts.get("design-making"), 1);
   assert.equal(counts.counts.get("local-ai-self-hosting"), 1);
   assert.equal(counts.counts.get("science-learning"), 1);
   assert.equal(counts.counts.get("aec-bim"), 1);
   assert.equal(counts.counts.get("spatial-ai"), 4);
-  assert.equal(counts.counts.get("data-viz-maps"), 3);
+  assert.equal(counts.counts.get("data-viz-maps"), 4);
 });
 
 test("share URLs round-trip and keep the GitHub Pages subpath", () => {

@@ -353,6 +353,26 @@
         "it": "Visualizzazioni interattive di dati planetari e globo 3D in tempo reale: venti e correnti GFS/ECMWF, macchina del tempo climatica ERA5, fari costieri, bacini fluviali, migrazioni e proiezioni cartografiche."
       },
       "added": "2026-12-11"
+    },
+    {
+      "id": "city-of-sound",
+      "name": "City of Sound",
+      "maker": "The Neighborhoods",
+      "url": "https://cityofsound.nyc/",
+      "category": "data-viz-maps",
+      "tags": [
+        "maps",
+        "sound",
+        "audio",
+        "binaural",
+        "NYC",
+        "field recordings"
+      ],
+      "description": {
+        "en": "Interactive binaural sound map of New York City neighborhoods—click any neighborhood to listen to real field recordings captured with binaural microphones (CC BY-NC 4.0).",
+        "it": "Mappa sonora interattiva dei quartieri di New York City con registrazioni binaurali sul campo: clicca un quartiere per ascoltarne i suoni reali in cuffia (CC BY-NC 4.0)."
+      },
+      "added": "2026-12-11"
     }
   ]
 }
