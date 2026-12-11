@@ -88,7 +88,7 @@ Tools added on the same day keep the order they appear in the file. A newer `add
 | `description.en` / `.it` | yes | Both languages. The card shows the active one and search checks both. |
 | `added` | yes | `YYYY-MM-DD`. Newest first. |
 
-Several tools can share one category. `sailing` is the example: SailScan and Live Sail Die Events are one filter with a count of two.
+Several tools can share one category. `sailing` is the example: SailScan, Live Sail Die Events, and CanISwimHere.com are one filter with a count of three. The slug stays `sailing`; the labels are Sea & Sailing and Mare e Vela.
 
 Search looks through the name, maker, both descriptions, the category slug and both labels, tags, and the URL (including the domain).
 

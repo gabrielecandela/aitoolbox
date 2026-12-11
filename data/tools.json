@@ -14,8 +14,8 @@
       "it": "Video AI, Avatar e Creator"
     },
     "sailing": {
-      "en": "Sailing & Racing",
-      "it": "Vela e Regate"
+      "en": "Sea & Sailing",
+      "it": "Mare e Vela"
     }
   },
   "tools": [
@@ -177,6 +177,25 @@
       "description": {
         "en": "End-to-end 4D volumetric video creation, playback, and editing platform powered by continuous 4D Gaussian Splatting, turning multi-camera capture into compact, explorable free-viewpoint scenes.",
         "it": "Piattaforma end-to-end per creare, riprodurre e modificare video volumetrici 4D con 4D Gaussian Splatting continuo, trasformando riprese multi-camera in scene esplorabili e compatte a punto di vista libero."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "caniswimhere",
+      "name": "CanISwimHere.com",
+      "maker": "CanISwimHere",
+      "url": "https://www.caniswimhere.com/",
+      "category": "sailing",
+      "tags": [
+        "ocean",
+        "beaches",
+        "swimming",
+        "weather",
+        "waves"
+      ],
+      "description": {
+        "en": "Instant live beach and ocean swimming conditions worldwide, with a 0–100 swim score alongside water temperature, air temperature, wind speed, and wave height.",
+        "it": "Condizioni mare e balneazione in tempo reale per spiagge di tutto il mondo, con punteggio 0–100 insieme a temperatura dell'acqua e dell'aria, vento e altezza delle onde."
       },
       "added": "2026-12-11"
     }

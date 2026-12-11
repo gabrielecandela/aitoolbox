@@ -24,7 +24,7 @@ test("verified v1 entries stay exact", () => {
   assert.equal(data.schemaVersion, 1);
   assert.deepEqual(
     data.tools.map((tool) => tool.id),
-    ["vega", "usaciv", "stijn-feijen", "sailscan", "live-sail-die-events", "lichtfeld-studio", "oldmapsonline", "4dv-ai"],
+    ["vega", "usaciv", "stijn-feijen", "sailscan", "live-sail-die-events", "lichtfeld-studio", "oldmapsonline", "4dv-ai", "caniswimhere"],
   );
 
   const vega = data.tools[0];
@@ -142,6 +142,21 @@ test("verified v1 entries stay exact", () => {
     "Piattaforma end-to-end per creare, riprodurre e modificare video volumetrici 4D con 4D Gaussian Splatting continuo, trasformando riprese multi-camera in scene esplorabili e compatte a punto di vista libero.",
   );
 
+  const swim = data.tools[8];
+  assert.equal(swim.name, "CanISwimHere.com");
+  assert.equal(swim.maker, "CanISwimHere");
+  assert.equal(swim.url, "https://www.caniswimhere.com/");
+  assert.equal(swim.category, "sailing");
+  assert.deepEqual(swim.tags, ["ocean", "beaches", "swimming", "weather", "waves"]);
+  assert.equal(
+    swim.description.en,
+    "Instant live beach and ocean swimming conditions worldwide, with a 0\u2013100 swim score alongside water temperature, air temperature, wind speed, and wave height.",
+  );
+  assert.equal(
+    swim.description.it,
+    "Condizioni mare e balneazione in tempo reale per spiagge di tutto il mondo, con punteggio 0\u2013100 insieme a temperatura dell'acqua e dell'aria, vento e altezza delle onde.",
+  );
+
   for (const tool of data.tools) {
     assert.equal(tool.added, "2026-12-11");
     assert.ok(tool.description.en);
@@ -151,8 +166,8 @@ test("verified v1 entries stay exact", () => {
     assert.equal(new URL(tool.url).protocol, "https:");
   }
 
-  assert.equal(data.categories.sailing.en, "Sailing & Racing");
-  assert.equal(data.categories.sailing.it, "Vela e Regate");
+  assert.equal(data.categories.sailing.en, "Sea & Sailing");
+  assert.equal(data.categories.sailing.it, "Mare e Vela");
   assert.equal(data.categories["spatial-ai"].it, "AI Spaziale e Ricostruzione 3D");
   assert.equal(data.categories["ai-video-creators"].en, "AI Video, Avatars & Creators");
 });
@@ -163,8 +178,8 @@ test("categories come from tools, with optional labels", () => {
     categories.map((category) => category.slug),
     ["spatial-ai", "data-viz-maps", "ai-video-creators", "sailing"],
   );
-  assert.equal(categories.at(-1).label.en, "Sailing & Racing");
-  assert.equal(categories.at(-1).label.it, "Vela e Regate");
+  assert.equal(categories.at(-1).label.en, "Sea & Sailing");
+  assert.equal(categories.at(-1).label.it, "Mare e Vela");
 
   const derived = deriveCategories({
     categories: { unused: { en: "Unused", it: "Inutile" }, "new-slug": {} },
@@ -184,7 +199,7 @@ test("filters combine category, tag, and bilingual search", () => {
   const sailing = filterTools(tools, { category: "sailing", categories });
   assert.deepEqual(
     sailing.map((tool) => tool.name),
-    ["SailScan", "Live Sail Die Events"],
+    ["SailScan", "Live Sail Die Events", "CanISwimHere.com"],
   );
 
   const ios = filterTools(tools, { category: "sailing", tag: "iOS", categories });
@@ -252,8 +267,17 @@ test("filters combine category, tag, and bilingual search", () => {
   );
 
   const counts = countByCategory(tools, { query: "", tag: "" }, categories);
-  assert.equal(counts.total, 8);
-  assert.equal(counts.counts.get("sailing"), 2);
+  assert.deepEqual(
+    filterTools(tools, { query: "balneazione", categories }).map((tool) => tool.id),
+    ["caniswimhere"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { tag: "waves", categories }).map((tool) => tool.id),
+    ["caniswimhere"],
+  );
+
+  assert.equal(counts.total, 9);
+  assert.equal(counts.counts.get("sailing"), 3);
   assert.equal(counts.counts.get("spatial-ai"), 3);
   assert.equal(counts.counts.get("data-viz-maps"), 2);
 });
