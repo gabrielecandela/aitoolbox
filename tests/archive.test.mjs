@@ -24,7 +24,7 @@ test("verified v1 entries stay exact", () => {
   assert.equal(data.schemaVersion, 1);
   assert.deepEqual(
     data.tools.map((tool) => tool.id),
-    ["vega", "usaciv", "stijn-feijen", "sailscan", "live-sail-die-events", "lichtfeld-studio"],
+    ["vega", "usaciv", "stijn-feijen", "sailscan", "live-sail-die-events", "lichtfeld-studio", "oldmapsonline"],
   );
 
   const vega = data.tools[0];
@@ -97,6 +97,28 @@ test("verified v1 entries stay exact", () => {
   assert.equal(
     lichtfeld.description.it,
     "Applicazione desktop open source (GPLv3) per Windows e Linux dedicata al 3D Gaussian Splatting end-to-end. Consente di addestrare, ispezionare, modificare (pennello, lazo, pulizia floater) e renderizzare scene 3D fotorealistiche in locale su GPU NVIDIA, con plugin Python, automazione MCP ed export in PLY, SOG, SPZ, GLB, USD e viewer HTML.",
+  );
+
+  const oldMaps = data.tools[6];
+  assert.equal(oldMaps.name, "OldMapsOnline");
+  assert.equal(oldMaps.maker, "Klokan Technologies & University of Portsmouth");
+  assert.equal(oldMaps.url, "https://www.oldmapsonline.org/en");
+  assert.equal(oldMaps.category, "data-viz-maps");
+  assert.deepEqual(oldMaps.tags, [
+    "historical maps",
+    "cartography",
+    "interactive map",
+    "timeline",
+    "map overlay",
+    "open archive",
+  ]);
+  assert.equal(
+    oldMaps.description.en,
+    "Global search portal indexing over 1 million high-resolution historical maps from 70+ libraries and archives worldwide. Search geographically on an interactive world map, filter by era with a timeline slider, and overlay historical cartography onto modern maps (including 3D/AR comparison).",
+  );
+  assert.equal(
+    oldMaps.description.it,
+    "Portale globale che indicizza oltre 1 milione di mappe storiche ad alta risoluzione provenienti da più di 70 biblioteche e archivi nel mondo. Permette di cercare per area geografica su una mappa interattiva, filtrare per epoca con una timeline e sovrapporre le carte storiche alle mappe moderne (anche in 3D/AR).",
   );
 
   for (const tool of data.tools) {
@@ -187,11 +209,24 @@ test("filters combine category, tag, and bilingual search", () => {
     filterTools(tools, { tag: "CUDA", categories }).map((tool) => tool.id),
     ["lichtfeld-studio"],
   );
+  assert.deepEqual(
+    filterTools(tools, { category: "data-viz-maps", categories }).map((tool) => tool.id),
+    ["usaciv", "oldmapsonline"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { query: "sovrapporre", categories }).map((tool) => tool.id),
+    ["oldmapsonline"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { tag: "historical maps", categories }).map((tool) => tool.id),
+    ["oldmapsonline"],
+  );
 
   const counts = countByCategory(tools, { query: "", tag: "" }, categories);
-  assert.equal(counts.total, 6);
+  assert.equal(counts.total, 7);
   assert.equal(counts.counts.get("sailing"), 2);
   assert.equal(counts.counts.get("spatial-ai"), 2);
+  assert.equal(counts.counts.get("data-viz-maps"), 2);
 });
 
 test("share URLs round-trip and keep the GitHub Pages subpath", () => {

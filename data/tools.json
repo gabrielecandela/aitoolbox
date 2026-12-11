@@ -140,6 +140,26 @@
         "it": "Applicazione desktop open source (GPLv3) per Windows e Linux dedicata al 3D Gaussian Splatting end-to-end. Consente di addestrare, ispezionare, modificare (pennello, lazo, pulizia floater) e renderizzare scene 3D fotorealistiche in locale su GPU NVIDIA, con plugin Python, automazione MCP ed export in PLY, SOG, SPZ, GLB, USD e viewer HTML."
       },
       "added": "2026-12-11"
+    },
+    {
+      "id": "oldmapsonline",
+      "name": "OldMapsOnline",
+      "maker": "Klokan Technologies & University of Portsmouth",
+      "url": "https://www.oldmapsonline.org/en",
+      "category": "data-viz-maps",
+      "tags": [
+        "historical maps",
+        "cartography",
+        "interactive map",
+        "timeline",
+        "map overlay",
+        "open archive"
+      ],
+      "description": {
+        "en": "Global search portal indexing over 1 million high-resolution historical maps from 70+ libraries and archives worldwide. Search geographically on an interactive world map, filter by era with a timeline slider, and overlay historical cartography onto modern maps (including 3D/AR comparison).",
+        "it": "Portale globale che indicizza oltre 1 milione di mappe storiche ad alta risoluzione provenienti da più di 70 biblioteche e archivi nel mondo. Permette di cercare per area geografica su una mappa interattiva, filtrare per epoca con una timeline e sovrapporre le carte storiche alle mappe moderne (anche in 3D/AR)."
+      },
+      "added": "2026-12-11"
     }
   ]
 }
