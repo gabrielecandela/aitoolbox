@@ -160,6 +160,25 @@
         "it": "Portale globale che indicizza oltre 1 milione di mappe storiche ad alta risoluzione provenienti da più di 70 biblioteche e archivi nel mondo. Permette di cercare per area geografica su una mappa interattiva, filtrare per epoca con una timeline e sovrapporre le carte storiche alle mappe moderne (anche in 3D/AR)."
       },
       "added": "2026-12-11"
+    },
+    {
+      "id": "4dv-ai",
+      "name": "4DV.ai",
+      "maker": "4DV.ai",
+      "url": "https://www.4dv.ai/",
+      "category": "spatial-ai",
+      "tags": [
+        "4D Gaussian Splatting",
+        "volumetric video",
+        "spatial AI",
+        "3D",
+        "XR"
+      ],
+      "description": {
+        "en": "End-to-end 4D volumetric video creation, playback, and editing platform powered by continuous 4D Gaussian Splatting, turning multi-camera capture into compact, explorable free-viewpoint scenes.",
+        "it": "Piattaforma end-to-end per creare, riprodurre e modificare video volumetrici 4D con 4D Gaussian Splatting continuo, trasformando riprese multi-camera in scene esplorabili e compatte a punto di vista libero."
+      },
+      "added": "2026-12-11"
     }
   ]
 }

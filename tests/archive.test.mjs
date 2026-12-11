@@ -24,7 +24,7 @@ test("verified v1 entries stay exact", () => {
   assert.equal(data.schemaVersion, 1);
   assert.deepEqual(
     data.tools.map((tool) => tool.id),
-    ["vega", "usaciv", "stijn-feijen", "sailscan", "live-sail-die-events", "lichtfeld-studio", "oldmapsonline"],
+    ["vega", "usaciv", "stijn-feijen", "sailscan", "live-sail-die-events", "lichtfeld-studio", "oldmapsonline", "4dv-ai"],
   );
 
   const vega = data.tools[0];
@@ -121,6 +121,27 @@ test("verified v1 entries stay exact", () => {
     "Portale globale che indicizza oltre 1 milione di mappe storiche ad alta risoluzione provenienti da più di 70 biblioteche e archivi nel mondo. Permette di cercare per area geografica su una mappa interattiva, filtrare per epoca con una timeline e sovrapporre le carte storiche alle mappe moderne (anche in 3D/AR).",
   );
 
+  const fourDv = data.tools[7];
+  assert.equal(fourDv.name, "4DV.ai");
+  assert.equal(fourDv.maker, "4DV.ai");
+  assert.equal(fourDv.url, "https://www.4dv.ai/");
+  assert.equal(fourDv.category, "spatial-ai");
+  assert.deepEqual(fourDv.tags, [
+    "4D Gaussian Splatting",
+    "volumetric video",
+    "spatial AI",
+    "3D",
+    "XR",
+  ]);
+  assert.equal(
+    fourDv.description.en,
+    "End-to-end 4D volumetric video creation, playback, and editing platform powered by continuous 4D Gaussian Splatting, turning multi-camera capture into compact, explorable free-viewpoint scenes.",
+  );
+  assert.equal(
+    fourDv.description.it,
+    "Piattaforma end-to-end per creare, riprodurre e modificare video volumetrici 4D con 4D Gaussian Splatting continuo, trasformando riprese multi-camera in scene esplorabili e compatte a punto di vista libero.",
+  );
+
   for (const tool of data.tools) {
     assert.equal(tool.added, "2026-12-11");
     assert.ok(tool.description.en);
@@ -199,7 +220,15 @@ test("filters combine category, tag, and bilingual search", () => {
   assert.equal(filterTools(tools, { category: "spatial-ai", tag: "sailing", categories }).length, 0);
   assert.deepEqual(
     filterTools(tools, { category: "spatial-ai", categories }).map((tool) => tool.id),
-    ["vega", "lichtfeld-studio"],
+    ["vega", "lichtfeld-studio", "4dv-ai"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { query: "punto di vista libero", categories }).map((tool) => tool.id),
+    ["4dv-ai"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { tag: "volumetric video", categories }).map((tool) => tool.id),
+    ["4dv-ai"],
   );
   assert.deepEqual(
     filterTools(tools, { query: "pennello", categories }).map((tool) => tool.id),
@@ -223,9 +252,9 @@ test("filters combine category, tag, and bilingual search", () => {
   );
 
   const counts = countByCategory(tools, { query: "", tag: "" }, categories);
-  assert.equal(counts.total, 7);
+  assert.equal(counts.total, 8);
   assert.equal(counts.counts.get("sailing"), 2);
-  assert.equal(counts.counts.get("spatial-ai"), 2);
+  assert.equal(counts.counts.get("spatial-ai"), 3);
   assert.equal(counts.counts.get("data-viz-maps"), 2);
 });
 
