@@ -333,6 +333,26 @@
         "it": "Azienda di Physical AI marittima che sviluppa imbarcazioni autonome software-defined e piattaforme di intelligence navale con autonomia dock-to-dock per operazioni offshore continue."
       },
       "added": "2026-12-11"
+    },
+    {
+      "id": "mapped-earth",
+      "name": "mapped.earth",
+      "maker": "Aaron J. Becker",
+      "url": "https://mapped.earth/",
+      "category": "data-viz-maps",
+      "tags": [
+        "maps",
+        "data visualization",
+        "3D",
+        "earth",
+        "weather",
+        "climate"
+      ],
+      "description": {
+        "en": "Interactive planetary data visualizations and a real-time 3D living globe—live GFS/ECMWF winds and ocean currents, ERA5 climate time machine, coastal lighthouses, river basins, bird migrations, and map projection tools.",
+        "it": "Visualizzazioni interattive di dati planetari e globo 3D in tempo reale: venti e correnti GFS/ECMWF, macchina del tempo climatica ERA5, fari costieri, bacini fluviali, migrazioni e proiezioni cartografiche."
+      },
+      "added": "2026-12-11"
     }
   ]
 }

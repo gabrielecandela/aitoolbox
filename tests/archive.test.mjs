@@ -40,6 +40,7 @@ test("verified v1 entries stay exact", () => {
       "zperiod",
       "geopogo",
       "mirai",
+      "mapped-earth",
     ],
   );
 
@@ -263,6 +264,21 @@ test("verified v1 entries stay exact", () => {
     "Azienda di Physical AI marittima che sviluppa imbarcazioni autonome software-defined e piattaforme di intelligence navale con autonomia dock-to-dock per operazioni offshore continue.",
   );
 
+  const mapped = data.tools[15];
+  assert.equal(mapped.name, "mapped.earth");
+  assert.equal(mapped.maker, "Aaron J. Becker");
+  assert.equal(mapped.url, "https://mapped.earth/");
+  assert.equal(mapped.category, "data-viz-maps");
+  assert.deepEqual(mapped.tags, ["maps", "data visualization", "3D", "earth", "weather", "climate"]);
+  assert.equal(
+    mapped.description.en,
+    "Interactive planetary data visualizations and a real-time 3D living globe\u2014live GFS/ECMWF winds and ocean currents, ERA5 climate time machine, coastal lighthouses, river basins, bird migrations, and map projection tools.",
+  );
+  assert.equal(
+    mapped.description.it,
+    "Visualizzazioni interattive di dati planetari e globo 3D in tempo reale: venti e correnti GFS/ECMWF, macchina del tempo climatica ERA5, fari costieri, bacini fluviali, migrazioni e proiezioni cartografiche.",
+  );
+
   for (const tool of data.tools) {
     assert.equal(tool.added, "2026-12-11");
     assert.ok(tool.description.en);
@@ -377,7 +393,7 @@ test("filters combine category, tag, and bilingual search", () => {
   );
   assert.deepEqual(
     filterTools(tools, { category: "data-viz-maps", categories }).map((tool) => tool.id),
-    ["usaciv", "oldmapsonline"],
+    ["usaciv", "oldmapsonline", "mapped-earth"],
   );
   assert.deepEqual(
     filterTools(tools, { query: "sovrapporre", categories }).map((tool) => tool.id),
@@ -459,14 +475,23 @@ test("filters combine category, tag, and bilingual search", () => {
     ["mirai"],
   );
 
-  assert.equal(counts.total, 15);
+  assert.deepEqual(
+    filterTools(tools, { query: "ERA5", categories }).map((tool) => tool.id),
+    ["mapped-earth"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { tag: "climate", categories }).map((tool) => tool.id),
+    ["mapped-earth"],
+  );
+
+  assert.equal(counts.total, 16);
   assert.equal(counts.counts.get("sailing"), 4);
   assert.equal(counts.counts.get("design-making"), 1);
   assert.equal(counts.counts.get("local-ai-self-hosting"), 1);
   assert.equal(counts.counts.get("science-learning"), 1);
   assert.equal(counts.counts.get("aec-bim"), 1);
   assert.equal(counts.counts.get("spatial-ai"), 4);
-  assert.equal(counts.counts.get("data-viz-maps"), 2);
+  assert.equal(counts.counts.get("data-viz-maps"), 3);
 });
 
 test("share URLs round-trip and keep the GitHub Pages subpath", () => {
