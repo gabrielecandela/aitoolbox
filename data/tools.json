@@ -245,6 +245,26 @@
         "it": "Server open source e gratuito per conoscenza offline e AI locale: integra Kiwix (Wikipedia e guide), Ollama (LLM privati), mappe offline OpenStreetMap e corsi Kolibri sul proprio hardware."
       },
       "added": "2026-12-11"
+    },
+    {
+      "id": "mint",
+      "name": "Mint",
+      "maker": "Mint.gg",
+      "url": "https://mint.gg/",
+      "category": "spatial-ai",
+      "tags": [
+        "3D",
+        "AI",
+        "GLB",
+        "MCP",
+        "API",
+        "CC0"
+      ],
+      "description": {
+        "en": "AI 3D model generator with clean topology, true-to-scale dimensions, separate named parts and PBR materials, GLB export, a free CC0 model library, REST API, and an MCP server for AI agents.",
+        "it": "Generatore AI di modelli 3D pronti per la produzione con topologia pulita, scala reale, parti e materiali PBR separati, export GLB, libreria gratuita CC0, API REST e server MCP per agenti AI."
+      },
+      "added": "2026-12-11"
     }
   ]
 }

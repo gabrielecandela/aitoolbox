@@ -36,6 +36,7 @@ test("verified v1 entries stay exact", () => {
       "caniswimhere",
       "freesewing",
       "project-nomad",
+      "mint",
     ],
   );
 
@@ -199,6 +200,21 @@ test("verified v1 entries stay exact", () => {
     "Server open source e gratuito per conoscenza offline e AI locale: integra Kiwix (Wikipedia e guide), Ollama (LLM privati), mappe offline OpenStreetMap e corsi Kolibri sul proprio hardware.",
   );
 
+  const mint = data.tools[11];
+  assert.equal(mint.name, "Mint");
+  assert.equal(mint.maker, "Mint.gg");
+  assert.equal(mint.url, "https://mint.gg/");
+  assert.equal(mint.category, "spatial-ai");
+  assert.deepEqual(mint.tags, ["3D", "AI", "GLB", "MCP", "API", "CC0"]);
+  assert.equal(
+    mint.description.en,
+    "AI 3D model generator with clean topology, true-to-scale dimensions, separate named parts and PBR materials, GLB export, a free CC0 model library, REST API, and an MCP server for AI agents.",
+  );
+  assert.equal(
+    mint.description.it,
+    "Generatore AI di modelli 3D pronti per la produzione con topologia pulita, scala reale, parti e materiali PBR separati, export GLB, libreria gratuita CC0, API REST e server MCP per agenti AI.",
+  );
+
   for (const tool of data.tools) {
     assert.equal(tool.added, "2026-12-11");
     assert.ok(tool.description.en);
@@ -281,7 +297,15 @@ test("filters combine category, tag, and bilingual search", () => {
   assert.equal(filterTools(tools, { category: "spatial-ai", tag: "sailing", categories }).length, 0);
   assert.deepEqual(
     filterTools(tools, { category: "spatial-ai", categories }).map((tool) => tool.id),
-    ["vega", "lichtfeld-studio", "4dv-ai"],
+    ["vega", "lichtfeld-studio", "4dv-ai", "mint"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { query: "topologia", categories }).map((tool) => tool.id),
+    ["mint"],
+  );
+  assert.deepEqual(
+    filterTools(tools, { tag: "CC0", categories }).map((tool) => tool.id),
+    ["mint"],
   );
   assert.deepEqual(
     filterTools(tools, { query: "punto di vista libero", categories }).map((tool) => tool.id),
@@ -348,11 +372,11 @@ test("filters combine category, tag, and bilingual search", () => {
     ["project-nomad"],
   );
 
-  assert.equal(counts.total, 11);
+  assert.equal(counts.total, 12);
   assert.equal(counts.counts.get("sailing"), 3);
   assert.equal(counts.counts.get("design-making"), 1);
   assert.equal(counts.counts.get("local-ai-self-hosting"), 1);
-  assert.equal(counts.counts.get("spatial-ai"), 3);
+  assert.equal(counts.counts.get("spatial-ai"), 4);
   assert.equal(counts.counts.get("data-viz-maps"), 2);
 });
 
