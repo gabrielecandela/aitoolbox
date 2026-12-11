@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "categories": {
+    "spatial-ai": {
+      "en": "Spatial AI & 3D Reconstruction",
+      "it": "AI Spaziale e Ricostruzione 3D"
+    },
+    "data-viz-maps": {
+      "en": "Data Visualization & Interactive Maps",
+      "it": "Data Visualization e Mappe Interattive"
+    },
+    "ai-video-creators": {
+      "en": "AI Video, Avatars & Creators",
+      "it": "Video AI, Avatar e Creator"
+    },
+    "sailing": {
+      "en": "Sailing & Racing",
+      "it": "Vela e Regate"
+    }
+  },
+  "tools": [
+    {
+      "id": "vega",
+      "name": "VEGA",
+      "maker": "Niantic Spatial",
+      "url": "https://www.nianticspatial.com/vega",
+      "category": "spatial-ai",
+      "tags": [
+        "3D reconstruction",
+        "Gaussian splatting",
+        "spatial AI",
+        "physical AI",
+        "robotics",
+        "visual localization"
+      ],
+      "description": {
+        "en": "Multimodal spatial foundation model by Niantic Spatial that turns phone, 360°, drone, and subsea imagery into metric-scale 3D/4D reconstructions (Gaussian splats + USDZ meshes) and centimeter-accurate visual positioning maps. Available via custom integrations; general availability planned for January 2027.",
+        "it": "Modello spaziale multimodale di Niantic Spatial che trasforma immagini da smartphone, camere 360°, droni e telecamere subacquee in ricostruzioni 3D/4D in scala metrica (Gaussian splat + mesh USDZ) e mappe di posizionamento visivo con precisione centimetrica. Disponibile tramite integrazioni personalizzate; rilascio generale previsto per gennaio 2027."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "usaciv",
+      "name": "usaciv",
+      "maker": "Andrej Karpathy",
+      "url": "https://karpathy.ai/usaciv/",
+      "category": "data-viz-maps",
+      "tags": [
+        "data visualization",
+        "interactive map",
+        "US data",
+        "Civilization",
+        "vibe coding",
+        "open data"
+      ],
+      "description": {
+        "en": "Interactive Civilization-style 4X hex map of the real United States built by Andrej Karpathy from 31 public data sources (Census, BEA, BLS, NOAA, USGS, EIA, and more). Explores 524 metro areas and 3,100+ counties across 19 lenses—mapping GDP as Gold, real industry specializations as city districts, plus an Explorer and Advisors.",
+        "it": "Mappa interattiva degli Stati Uniti in stile Civilization creata da Andrej Karpathy a partire da 31 fonti di dati pubblici (Census, BEA, BLS, NOAA, USGS, EIA e altre). Permette di esplorare 524 aree metropolitane e oltre 3.100 contee attraverso 19 lenti tematiche, trasformando PIL, settori produttivi, infrastrutture e dati reali in una mappa strategica a esagoni."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "stijn-feijen",
+      "name": "Stijn Feijen (@spwfeijen)",
+      "maker": "X Creator · MakeUGC",
+      "url": "https://x.com/spwfeijen",
+      "category": "ai-video-creators",
+      "tags": [
+        "AI video",
+        "AI characters",
+        "UGC",
+        "promotional video",
+        "prompts",
+        "X creator"
+      ],
+      "description": {
+        "en": "X creator (Content at MakeUGC) sharing workflows, prompts, and examples for building realistic AI characters, consistent avatars, and AI-generated promotional and UGC product videos without a film crew.",
+        "it": "Creator su X (Content @ MakeUGC) che condivide workflow, prompt ed esempi per creare personaggi AI realistici, avatar coerenti e video promozionali o UGC con prodotti generati tramite AI."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "sailscan",
+      "name": "SailScan",
+      "maker": "Alex Higby · Seamaphore",
+      "url": "https://sailscanapp.com/",
+      "category": "sailing",
+      "tags": [
+        "sailing",
+        "sail trim",
+        "computer vision",
+        "racing",
+        "iOS",
+        "Android",
+        "debrief"
+      ],
+      "description": {
+        "en": "Computer-vision sail shape app built by former Emirates Team New Zealand sailmaker Alex Higby. Snap a phone photo of your main or jib from underneath to measure camber, draft position, entry, exit, and twist on every draft stripe in seconds, compare scans side by side, and get trim suggestions (iOS, Android, and web; free).",
+        "it": "App di computer vision per l'analisi della forma delle vele creata da Alex Higby (ex velaio di Emirates Team New Zealand). Scatta una foto a randa o fiocco per ottenere in pochi secondi camber, posizione del grasso, ingresso, uscita e twist su ogni fascia, confrontare le scansioni e ricevere suggerimenti di regolazione (iOS, Android e web; gratuita)."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "live-sail-die-events",
+      "name": "Live Sail Die Events",
+      "maker": "Live Sail Die",
+      "url": "https://www.livesaildie.com/events",
+      "category": "sailing",
+      "tags": [
+        "sailing",
+        "regatta calendar",
+        "SailGP",
+        "America's Cup",
+        "The Ocean Race",
+        "live coverage"
+      ],
+      "description": {
+        "en": "Clean international sailing calendar with countdowns, race-day schedules, and live coverage across major circuits including SailGP, The Ocean Race, and the 38th America's Cup.",
+        "it": "Calendario internazionale della vela con countdown, programmi di regata e copertura live dei principali circuiti, tra cui SailGP, The Ocean Race e la 38ª America's Cup."
+      },
+      "added": "2026-12-11"
+    }
+  ]
+}
