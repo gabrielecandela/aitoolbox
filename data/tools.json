@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "categories": {
+    "spatial-ai": {
+      "en": "Spatial AI & 3D Reconstruction",
+      "it": "AI Spaziale e Ricostruzione 3D"
+    },
+    "data-viz-maps": {
+      "en": "Data Visualization & Interactive Maps",
+      "it": "Data Visualization e Mappe Interattive"
+    },
+    "ai-video-creators": {
+      "en": "AI Video, Avatars & Creators",
+      "it": "Video AI, Avatar e Creator"
+    },
+    "sailing": {
+      "en": "Sea & Sailing",
+      "it": "Mare e Vela"
+    },
+    "design-making": {
+      "en": "Design & Making",
+      "it": "Design e Fai-da-te"
+    },
+    "local-ai-self-hosting": {
+      "en": "Local AI & Self-Hosting",
+      "it": "AI Locale e Self-Hosting"
+    },
+    "science-learning": {
+      "en": "Science & Learning",
+      "it": "Scienza e Apprendimento"
+    },
+    "aec-bim": {
+      "en": "Architecture, Engineering & BIM",
+      "it": "Architettura, Ingegneria e BIM"
+    }
+  },
+  "tools": [
+    {
+      "id": "vega",
+      "name": "VEGA",
+      "maker": "Niantic Spatial",
+      "url": "https://www.nianticspatial.com/vega",
+      "category": "spatial-ai",
+      "tags": [
+        "3D reconstruction",
+        "Gaussian splatting",
+        "spatial AI",
+        "physical AI",
+        "robotics",
+        "visual localization"
+      ],
+      "description": {
+        "en": "Multimodal spatial foundation model by Niantic Spatial that turns phone, 360°, drone, and subsea imagery into metric-scale 3D/4D reconstructions (Gaussian splats + USDZ meshes) and centimeter-accurate visual positioning maps. Available via custom integrations; general availability planned for January 2027.",
+        "it": "Modello spaziale multimodale di Niantic Spatial che trasforma immagini da smartphone, camere 360°, droni e telecamere subacquee in ricostruzioni 3D/4D in scala metrica (Gaussian splat + mesh USDZ) e mappe di posizionamento visivo con precisione centimetrica. Disponibile tramite integrazioni personalizzate; rilascio generale previsto per gennaio 2027."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "usaciv",
+      "name": "usaciv",
+      "maker": "Andrej Karpathy",
+      "url": "https://karpathy.ai/usaciv/",
+      "category": "data-viz-maps",
+      "tags": [
+        "data visualization",
+        "interactive map",
+        "US data",
+        "Civilization",
+        "vibe coding",
+        "open data"
+      ],
+      "description": {
+        "en": "Interactive Civilization-style 4X hex map of the real United States built by Andrej Karpathy from 31 public data sources (Census, BEA, BLS, NOAA, USGS, EIA, and more). Explores 524 metro areas and 3,100+ counties across 19 lenses—mapping GDP as Gold, real industry specializations as city districts, plus an Explorer and Advisors.",
+        "it": "Mappa interattiva degli Stati Uniti in stile Civilization creata da Andrej Karpathy a partire da 31 fonti di dati pubblici (Census, BEA, BLS, NOAA, USGS, EIA e altre). Permette di esplorare 524 aree metropolitane e oltre 3.100 contee attraverso 19 lenti tematiche, trasformando PIL, settori produttivi, infrastrutture e dati reali in una mappa strategica a esagoni."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "stijn-feijen",
+      "name": "Stijn Feijen (@spwfeijen)",
+      "maker": "X Creator · MakeUGC",
+      "url": "https://x.com/spwfeijen",
+      "category": "ai-video-creators",
+      "tags": [
+        "AI video",
+        "AI characters",
+        "UGC",
+        "promotional video",
+        "prompts",
+        "X creator"
+      ],
+      "description": {
+        "en": "X creator (Content at MakeUGC) sharing workflows, prompts, and examples for building realistic AI characters, consistent avatars, and AI-generated promotional and UGC product videos without a film crew.",
+        "it": "Creator su X (Content @ MakeUGC) che condivide workflow, prompt ed esempi per creare personaggi AI realistici, avatar coerenti e video promozionali o UGC con prodotti generati tramite AI."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "sailscan",
+      "name": "SailScan",
+      "maker": "Alex Higby · Seamaphore",
+      "url": "https://sailscanapp.com/",
+      "category": "sailing",
+      "tags": [
+        "sailing",
+        "sail trim",
+        "computer vision",
+        "racing",
+        "iOS",
+        "Android",
+        "debrief"
+      ],
+      "description": {
+        "en": "Computer-vision sail shape app built by former Emirates Team New Zealand sailmaker Alex Higby. Snap a phone photo of your main or jib from underneath to measure camber, draft position, entry, exit, and twist on every draft stripe in seconds, compare scans side by side, and get trim suggestions (iOS, Android, and web; free).",
+        "it": "App di computer vision per l'analisi della forma delle vele creata da Alex Higby (ex velaio di Emirates Team New Zealand). Scatta una foto a randa o fiocco per ottenere in pochi secondi camber, posizione del grasso, ingresso, uscita e twist su ogni fascia, confrontare le scansioni e ricevere suggerimenti di regolazione (iOS, Android e web; gratuita)."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "live-sail-die-events",
+      "name": "Live Sail Die Events",
+      "maker": "Live Sail Die",
+      "url": "https://www.livesaildie.com/events",
+      "category": "sailing",
+      "tags": [
+        "sailing",
+        "regatta calendar",
+        "SailGP",
+        "America's Cup",
+        "The Ocean Race",
+        "live coverage"
+      ],
+      "description": {
+        "en": "Clean international sailing calendar with countdowns, race-day schedules, and live coverage across major circuits including SailGP, The Ocean Race, and the 38th America's Cup.",
+        "it": "Calendario internazionale della vela con countdown, programmi di regata e copertura live dei principali circuiti, tra cui SailGP, The Ocean Race e la 38ª America's Cup."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "lichtfeld-studio",
+      "name": "LichtFeld Studio",
+      "maker": "Open-Source · GPLv3",
+      "url": "https://lichtfeld.io/",
+      "category": "spatial-ai",
+      "tags": [
+        "3D Gaussian Splatting",
+        "open source",
+        "3D reconstruction",
+        "splat editing",
+        "Python",
+        "MCP",
+        "CUDA"
+      ],
+      "description": {
+        "en": "Open-source (GPLv3) end-to-end 3D Gaussian Splatting desktop app for Windows and Linux. Train, inspect, edit (brush/lasso/floater cleanup), and render photorealistic 3D scenes locally on an NVIDIA GPU, with Python plugins, MCP automation, and broad export formats (PLY, SOG, SPZ, GLB, USD, standalone HTML viewer).",
+        "it": "Applicazione desktop open source (GPLv3) per Windows e Linux dedicata al 3D Gaussian Splatting end-to-end. Consente di addestrare, ispezionare, modificare (pennello, lazo, pulizia floater) e renderizzare scene 3D fotorealistiche in locale su GPU NVIDIA, con plugin Python, automazione MCP ed export in PLY, SOG, SPZ, GLB, USD e viewer HTML."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "oldmapsonline",
+      "name": "OldMapsOnline",
+      "maker": "Klokan Technologies & University of Portsmouth",
+      "url": "https://www.oldmapsonline.org/en",
+      "category": "data-viz-maps",
+      "tags": [
+        "historical maps",
+        "cartography",
+        "interactive map",
+        "timeline",
+        "map overlay",
+        "open archive"
+      ],
+      "description": {
+        "en": "Global search portal indexing over 1 million high-resolution historical maps from 70+ libraries and archives worldwide. Search geographically on an interactive world map, filter by era with a timeline slider, and overlay historical cartography onto modern maps (including 3D/AR comparison).",
+        "it": "Portale globale che indicizza oltre 1 milione di mappe storiche ad alta risoluzione provenienti da più di 70 biblioteche e archivi nel mondo. Permette di cercare per area geografica su una mappa interattiva, filtrare per epoca con una timeline e sovrapporre le carte storiche alle mappe moderne (anche in 3D/AR)."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "4dv-ai",
+      "name": "4DV.ai",
+      "maker": "4DV.ai",
+      "url": "https://www.4dv.ai/",
+      "category": "spatial-ai",
+      "tags": [
+        "4D Gaussian Splatting",
+        "volumetric video",
+        "spatial AI",
+        "3D",
+        "XR"
+      ],
+      "description": {
+        "en": "End-to-end 4D volumetric video creation, playback, and editing platform powered by continuous 4D Gaussian Splatting, turning multi-camera capture into compact, explorable free-viewpoint scenes.",
+        "it": "Piattaforma end-to-end per creare, riprodurre e modificare video volumetrici 4D con 4D Gaussian Splatting continuo, trasformando riprese multi-camera in scene esplorabili e compatte a punto di vista libero."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "caniswimhere",
+      "name": "CanISwimHere.com",
+      "maker": "CanISwimHere",
+      "url": "https://www.caniswimhere.com/",
+      "category": "sailing",
+      "tags": [
+        "ocean",
+        "beaches",
+        "swimming",
+        "weather",
+        "waves"
+      ],
+      "description": {
+        "en": "Instant live beach and ocean swimming conditions worldwide, with a 0–100 swim score alongside water temperature, air temperature, wind speed, and wave height.",
+        "it": "Condizioni mare e balneazione in tempo reale per spiagge di tutto il mondo, con punteggio 0–100 insieme a temperatura dell'acqua e dell'aria, vento e altezza delle onde."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "freesewing",
+      "name": "FreeSewing",
+      "maker": "Joost De Cock · Open Source",
+      "url": "https://freesewing.eu/",
+      "category": "design-making",
+      "tags": [
+        "open source",
+        "sewing",
+        "patterns",
+        "parametric",
+        "DIY"
+      ],
+      "description": {
+        "en": "Open-source parametric sewing pattern generator that creates made-to-measure garment patterns from your exact measurements—free, ad-free, and community-driven.",
+        "it": "Software open source per generare cartamodelli sartoriali parametrici su misura a partire dalle proprie misure, gratuito, senza pubblicità e guidato dalla community."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "project-nomad",
+      "name": "Project NOMAD",
+      "maker": "Crosstalk Solutions · Open Source",
+      "url": "https://www.projectnomad.us/",
+      "category": "local-ai-self-hosting",
+      "tags": [
+        "open source",
+        "offline",
+        "local AI",
+        "self-hosted",
+        "maps",
+        "knowledge"
+      ],
+      "description": {
+        "en": "Free, open-source offline knowledge and local AI server bundling Kiwix (Wikipedia & guides), Ollama (private LLMs), OpenStreetMap offline maps, and Kolibri education on your own hardware.",
+        "it": "Server open source e gratuito per conoscenza offline e AI locale: integra Kiwix (Wikipedia e guide), Ollama (LLM privati), mappe offline OpenStreetMap e corsi Kolibri sul proprio hardware."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "mint",
+      "name": "Mint",
+      "maker": "Mint.gg",
+      "url": "https://mint.gg/",
+      "category": "spatial-ai",
+      "tags": [
+        "3D",
+        "AI",
+        "GLB",
+        "MCP",
+        "API",
+        "CC0"
+      ],
+      "description": {
+        "en": "AI 3D model generator with clean topology, true-to-scale dimensions, separate named parts and PBR materials, GLB export, a free CC0 model library, REST API, and an MCP server for AI agents.",
+        "it": "Generatore AI di modelli 3D pronti per la produzione con topologia pulita, scala reale, parti e materiali PBR separati, export GLB, libreria gratuita CC0, API REST e server MCP per agenti AI."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "zperiod",
+      "name": "Zperiod",
+      "maker": "Philip Zhao",
+      "url": "https://zperiod.app/",
+      "category": "science-learning",
+      "tags": [
+        "chemistry",
+        "periodic table",
+        "3D",
+        "education",
+        "science",
+        "free"
+      ],
+      "description": {
+        "en": "Free interactive periodic table of all 118 elements with 3D atom models, SPDF orbitals, molecular geometry, equation balancer, molar mass calculator, virtual lab, and printable worksheets.",
+        "it": "Tavola periodica interattiva gratuita con tutti i 118 elementi, modelli atomici 3D, orbitali SPDF, geometria molecolare, bilanciatore di equazioni, calcolo massa molare, laboratorio virtuale e schede stampabili."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "geopogo",
+      "name": "Geopogo",
+      "maker": "Geopogo",
+      "url": "https://geopogo.ai/",
+      "category": "aec-bim",
+      "tags": [
+        "Revit",
+        "BIM",
+        "AEC",
+        "AI",
+        "Claude",
+        "ChatGPT",
+        "CAD"
+      ],
+      "description": {
+        "en": "AI plugin connecting Claude and ChatGPT directly to Autodesk Revit (2024–2027) to create and edit native BIM models, tag elements, and annotate drawings using plain-language instructions.",
+        "it": "Plugin AI che collega Claude e ChatGPT direttamente ad Autodesk Revit (2024–2027) per creare e modificare modelli BIM nativi, etichettare elementi e annotare tavole con istruzioni in linguaggio naturale."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "mirai",
+      "name": "Mirai",
+      "maker": "Mirai Tech",
+      "url": "https://miraitech.ai/",
+      "category": "sailing",
+      "tags": [
+        "maritime",
+        "Physical AI",
+        "autonomous vessels",
+        "robotics",
+        "ocean"
+      ],
+      "description": {
+        "en": "Maritime Physical AI company building software-defined autonomous surface vehicles and AI-driven maritime intelligence platforms with dock-to-dock autonomy for continuous offshore operations.",
+        "it": "Azienda di Physical AI marittima che sviluppa imbarcazioni autonome software-defined e piattaforme di intelligence navale con autonomia dock-to-dock per operazioni offshore continue."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "mapped-earth",
+      "name": "mapped.earth",
+      "maker": "Aaron J. Becker",
+      "url": "https://mapped.earth/",
+      "category": "data-viz-maps",
+      "tags": [
+        "maps",
+        "data visualization",
+        "3D",
+        "earth",
+        "weather",
+        "climate"
+      ],
+      "description": {
+        "en": "Interactive planetary data visualizations and a real-time 3D living globe—live GFS/ECMWF winds and ocean currents, ERA5 climate time machine, coastal lighthouses, river basins, bird migrations, and map projection tools.",
+        "it": "Visualizzazioni interattive di dati planetari e globo 3D in tempo reale: venti e correnti GFS/ECMWF, macchina del tempo climatica ERA5, fari costieri, bacini fluviali, migrazioni e proiezioni cartografiche."
+      },
+      "added": "2026-12-11"
+    },
+    {
+      "id": "city-of-sound",
+      "name": "City of Sound",
+      "maker": "The Neighborhoods",
+      "url": "https://cityofsound.nyc/",
+      "category": "data-viz-maps",
+      "tags": [
+        "maps",
+        "sound",
+        "audio",
+        "binaural",
+        "NYC",
+        "field recordings"
+      ],
+      "description": {
+        "en": "Interactive binaural sound map of New York City neighborhoods—click any neighborhood to listen to real field recordings captured with binaural microphones (CC BY-NC 4.0).",
+        "it": "Mappa sonora interattiva dei quartieri di New York City con registrazioni binaurali sul campo: clicca un quartiere per ascoltarne i suoni reali in cuffia (CC BY-NC 4.0)."
+      },
+      "added": "2026-12-11"
+    }
+  ]
+}
